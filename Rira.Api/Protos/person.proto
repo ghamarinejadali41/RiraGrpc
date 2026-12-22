@@ -1,0 +1,22 @@
+syntax = "proto3";
+option csharp_namespace = "Rira.Api.Grpc";
+package rira.person;
+
+service PersonService {
+  rpc Create (PersonInput) returns (PersonReply);
+  rpc GetById (PersonId) returns (PersonReply);
+  rpc GetAll (Empty) returns (PersonList);
+  rpc Update (UpdatePersonRequest) returns (PersonReply);
+  rpc Delete (PersonId) returns (PersonReply);
+}
+message Empty {}
+message PersonId { int32 id = 1; }
+message PersonInput {
+  string first_name = 1;
+  string last_name = 2;
+  string national_code = 3;
+  string birth_date = 4; // ISO 8601 calendar date: YYYY-MM-DD
+}
+message UpdatePersonRequest { int32 id = 1; PersonInput person = 2; }
+message PersonReply { int32 id = 1; string first_name = 2; string last_name = 3; string national_code = 4; string birth_date = 5; }
+message PersonList { repeated PersonReply persons = 1; }

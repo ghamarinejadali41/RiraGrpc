@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Rira.Api/Rira.Api.csproj" />
+  <Project Path="Rira.Tests/Rira.Tests.csproj" />
+</Solution>
